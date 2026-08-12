@@ -1,0 +1,19 @@
+# Scrape https://quotes.toscrape.com — a sandbox site made for practicing.
+# Follows "Next" pagination up to 3 pages.
+#
+#   python -m scraper examples/quotes.yaml -o quotes.json
+
+url: https://quotes.toscrape.com/
+item_selector: "div.quote"
+fields:
+  - name: text
+    selector: "span.text"
+  - name: author
+    selector: "small.author"
+  - name: tags
+    selector: "div.tags a.tag"
+    many: true
+pagination:
+  next: "li.next a"
+  max_pages: 3
+delay: 1.0
